@@ -5,6 +5,7 @@ on:
     types: [ponyc-arm64-macos-nightly-released]
 
 permissions:
+  contents: read
   packages: read
 
 jobs:
@@ -14,10 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Install dependencies
-        run: bash .ci-scripts/macOS-install-pony-tools.bash nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc nightly arm64-apple-darwin /tmp/ponyc
+          python3 .ci-scripts/install-pony-tool.py corral nightly arm64-apple-darwin /tmp/corral
       - name: Test
         run: |
-          export PATH="$HOME/.local/share/ponyup/bin/:$PATH"
+          export PATH="/tmp/ponyc/bin:/tmp/corral/bin:$PATH"
           make test config=debug
       - name: Send alert on failure
         if: ${{ failure() }}

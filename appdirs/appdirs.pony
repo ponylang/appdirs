@@ -36,7 +36,7 @@ primitive Paths
 type _Maybe[T] is (T | None)
 
 primitive _Opt
-  fun get[T](s: _Maybe[T], or_else: T): T =>
+  fun get[T: Any val](s: _Maybe[T], or_else: T): T =>
     match \exhaustive\ consume s
     | let value: T => consume value
     | None => consume or_else

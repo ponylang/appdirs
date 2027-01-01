@@ -10,7 +10,7 @@ Appdirs is an beta-level package.
 
 ## Installation
 
-* Requires ponyc 0.78.0 or later.
+* The `main` branch requires ponyc 0.79.0 or later. For Appdirs 0.3.0, use ponyc 0.78.x.
 * Install [corral](https://github.com/ponylang/corral)
 * `corral add github.com/ponylang/appdirs.git --version 0.3.0`
 * `corral fetch` to fetch your dependencies

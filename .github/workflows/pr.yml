@@ -22,7 +22,7 @@ jobs:
     name: Test against recent ponyc release on Linux
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/ponylang/shared-docker-ci-standard-builder:release
+      image: ghcr.io/ponylang/shared-docker-ci-standard-builder:nightly
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Test
@@ -37,7 +37,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 .ci-scripts/install-pony-tool.py ponyc release arm64-apple-darwin /tmp/ponyc
+          python3 .ci-scripts/install-pony-tool.py ponyc nightly arm64-apple-darwin /tmp/ponyc
           python3 .ci-scripts/install-pony-tool.py corral release arm64-apple-darwin /tmp/corral
       - name: Test
         run: |
@@ -53,7 +53,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python .ci-scripts/install-pony-tool.py ponyc release x86-64-pc-windows-msvc C:\ponyc
+          python .ci-scripts/install-pony-tool.py ponyc nightly x86-64-pc-windows-msvc C:\ponyc
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:PATH = 'C:\ponyc\bin;' + $env:PATH;
           python .ci-scripts/install-pony-tool.py corral release x86-64-pc-windows-msvc C:\corral

@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file. This projec
 
 ### Changed
 
+- Require ponyc 0.79.0 or later ([PR #129](https://github.com/ponylang/appdirs/pull/129))
 
 ## [0.3.0] - 2026-11-06
 
